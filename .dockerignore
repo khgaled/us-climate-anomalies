@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Not needed inside the image (db/ is bind-mounted by compose, not baked in)
+db/
+reports/
+docs/
+data/
+.github/
+README.md
+PLAN.md
+THREE_DAY_PLAN.md
+
+# dbt build output. dbt/ itself MUST stay in the context; only these folders are excluded.
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Version control and tooling
+.git
+.gitignore
+.gitattributes
+.venv/
+venv/
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Machine-specific bytecode
+__pycache__/
+*.pyc
+*.pyo

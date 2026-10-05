@@ -1,0 +1,27 @@
+# Secrets (keep the template, ignore every real env file)
+.env
+.env.*
+!.env.example
+
+# Generated data (raw API cache, downloaded files)
+data/
+*.pbix
+
+# dbt build output
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

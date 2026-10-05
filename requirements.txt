@@ -1,0 +1,17 @@
+# Pins copied from PLAN.md. The plan says a dry-run resolved them together on Python 3.12
+# but the image was never built, so verify first:
+# docker run --rm -v "$PWD":/w -w /w python:3.12-slim pip install --dry-run -r requirements.txt
+pandas==2.3.3
+numpy==2.5.3
+scikit-learn==1.9.1       # brings scipy; used for the regression work (Day 3)
+sqlalchemy==2.0.54
+psycopg2-binary==2.9.13
+pydantic-settings==2.15.0
+matplotlib==3.11.2
+httpx==0.28.1
+dbt-core==1.11.15
+dbt-postgres==1.11.0
+# dev
+pytest==9.1.1
+pytest-httpx==0.36.2
+ruff==0.16.10

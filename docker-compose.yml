@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    container_name: climate_db            # was loan_db (copied from the loan project)
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    ports:
+      # Bind to localhost only. 
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # -h 127.0.0.1 forces a TCP check. TCP only succeeds once the real server is up.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: climate_pipeline
+    restart: "no"
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=${POSTGRES_USER}
+      - DB_PASSWORD=${POSTGRES_PASSWORD}
+      - DB_NAME=${POSTGRES_DB}
+    volumes:
+      - ./data:/app/data # raw JSON cache (data/cache/)
+      - ./reports:/app/reports
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: python -m src.pipeline
+
+volumes:
+  pgdata:
