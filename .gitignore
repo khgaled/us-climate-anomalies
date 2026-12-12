@@ -25,3 +25,7 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+
+# Randoms
+reports/
+scripts/climatetask.ps1

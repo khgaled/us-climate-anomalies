@@ -38,6 +38,7 @@ services:
     volumes:
       - ./data:/app/data # raw JSON cache (data/cache/)
       - ./reports:/app/reports
+      - ./config:/app/config:ro # csv changes take effect
     depends_on:
       postgres:
         condition: service_healthy

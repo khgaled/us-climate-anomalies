@@ -1,5 +1,5 @@
 name,state,lat,lon,city_group
-Ashburn,GA,31.70601,-83.65322,dc_hub
+Ashburn,VA,39.04372,-77.48749,dc_hub
 Phoenix,AZ,33.44838,-112.07404,dc_hub
 Dallas,TX,32.78306,-96.80667,dc_hub
 Atlanta,GA,33.749,-84.38798,dc_hub
@@ -15,7 +15,7 @@ Minneapolis,MN,44.97997,-93.26384,comparison
 Denver,CO,39.73915,-104.9847,comparison
 Anchorage,AK,61.21806,-149.90028,comparison
 Honolulu,HI,21.30694,-157.85834,comparison
-Billings Metropolitan Area,MT,45.78329,-108.50069,comparison
+Billings,MT,45.78329,-108.50069,comparison
 Pittsburgh,PA,40.44062,-79.99589,comparison
 Albuquerque,NM,35.08449,-106.65114,comparison
 Nashville,TN,36.16589,-86.78444,comparison
