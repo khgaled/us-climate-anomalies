@@ -1,8 +1,8 @@
 # US Climate Anomalies
 
-**Why I built this:** I've always tried my best to be environmentally conscious and wanted a project that can speak to that, especially one targeted at climate change. At the same time, I also wanted to build a project that improves my DE skills and time-series analysis on a topic I care about.   
+**Why I built this:** I've always tried my best to be environmentally conscious and wanted a project that can speak to that, especially one targeted at climate change.   
 
-**The Goal:** A dockerized pipeline that loads decades of daily climate data for about 20 U.S. metro areas into PostgreSQL, measures how far today's climate sits from a 1991–2020 baseline, and separates natural year-to-year variability (El Niño / La Niña) from the long-term trend. The transformations will be built and tested with dbt, deeper analysis is done in Python, and results will be explored in a Power BI dashboard.
+**The Goal:** A dockerized pipeline that loads decades of daily climate data for about 20 U.S. metro areas into PostgreSQL, measures how far today's climate sits from a 1991–2020 baseline, and separates natural year-to-year variability (El Niño / La Niña) from the long-term trend. The transformations will be built and tested with dbt , deeper analysis is done in Python, and results will be explored in a Power BI dashboard.
 
 > **Status: In progress, core ingestion pipeline operational.**
 > The Dockerized Python pipeline fetches daily climate data from the
@@ -15,7 +15,7 @@
 > A repeat load fetched approximately 50,000 rows without inserting or
 > updating unchanged records.
 >
-> **Next:** Expand automated tests, build the Power BI dashboard, and add
+> **Next:** Expand automated tests, continue building the Power BI dashboard, and add
 > dbt transformations and statistical analysis in a future phase.
 
 ## Power BI Dashboard Examples
