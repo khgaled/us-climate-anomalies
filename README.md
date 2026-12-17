@@ -27,9 +27,9 @@ U.S. cities, including data center hubs and comparison cities.
 
 Pipeline intentionally stops six days before the day it runs to account for the delay in ERA5 data becoming available.
 
-![Power BI dashboard showing climate trends and city comparisons](assets/image-1.png)
+![Power BI dashboard showing climate trends and city comparisons](assets/image.png)
 
-![Miami](assets/image.png)
+![Miami](assets/image-1.png)
 
 ![Alaska](assets/image-2.png)
 
